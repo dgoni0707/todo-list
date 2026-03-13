@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+</head>
+<body>
+    <h1>Users App</h1>
+
+    <h2>Add User</h2>
+    <input id="name" placeholder="Name">
+    <button onclick="addUser()">Add</button>
+
+    <h2>Users List</h2>
+    <div id="users"></div>
+
+    <script>
+        const API = "/users";
+
+        async function getUsers() {
+            const res = await fetch(API);
+            const users = await res.json();
+            const div = document.getElementById("users");
+            div.innerHTML = "";
+            users.forEach(u => {
+                div.innerHTML += `<p>${u.name} 
+                <button onclick="deleteUser(${u.id})">Delete</button></p>`;
+            });
+        }
+
+        async function addUser() {
+            const name = document.getElementById("name").value;
+            if (!name) return alert("Enter a name");
+            await fetch(API, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({name})
+            });
+            document.getElementById("name").value = "";
+            getUsers();
+        }
+
+        async function deleteUser(id) {
+            await fetch(`${API}/${id}`, { method: "DELETE" });
+            getUsers();
+        }
+
+        getUsers();
+    </script>
+</body>
+</html>
