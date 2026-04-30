@@ -1,5 +1,25 @@
-# Backend
+# Перейдите в папку бэкенда
 
-This directory contains a simple Flask backend placeholder (`app.py`).
+cd backend
 
-Run `python app.py` to start the server (requires Flask installed).
+# Активируйте виртуальное окружение (для Windows PowerShell)
+
+.\venv\Scripts\Activate.ps1
+
+# Если вы используете обычную командную строку (cmd) или Git Bash:
+
+# source venv/Scripts/activate
+
+# Запустите сервер
+
+python app.py
+
+...............................................................................
+
+# Перейдите в папку фронтенда
+
+cd frontend
+
+# Запустите проект в режиме разработки
+
+npm run dev
